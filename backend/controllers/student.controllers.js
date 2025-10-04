@@ -153,7 +153,7 @@ export const editProfile = async (req, res) => {
     res.json({
       success: true,
       message: "Profile update successfully",
-      user: { name, email, address, phone },
+      user: { name, email, address, phone, role },
     });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });

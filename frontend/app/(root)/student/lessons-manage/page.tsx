@@ -1,14 +1,26 @@
+"use client";
 import { SortSelect } from "@/components/SortSelect";
 import ConfirmDone from "@/components/student/ConfirmDone";
 import { Input } from "@/components/ui/input";
 import { LessonPropTypes } from "@/constants/type";
 import { getMyLessons } from "@/lib/queries";
 import { changeTimestamp } from "@/lib/utils";
-import React from "react";
+import { userStore } from "@/lib/zustand/useUserStore";
+import React, { useEffect, useState } from "react";
 
-const LessonsManage = async () => {
-  const phoneNumber = "01639587545";
-  const lessons = await getMyLessons(phoneNumber);
+const LessonsManage = () => {
+  const { user } = userStore();
+
+  const [lessons, setLessons] = useState([]);
+
+  useEffect(() => {
+    const getLesson = async () => {
+      const res = await getMyLessons(user?.phone);
+      console.log(res);
+      setLessons(res);
+    };
+    getLesson();
+  }, [user]);
 
   return (
     <div className="flex flex-col h-full">
@@ -44,7 +56,7 @@ const LessonsManage = async () => {
 
                 <div className="w-2/12 text-center flex flex-col items-center justify-center text-xl font-bold">
                   <ConfirmDone
-                    phoneNumber={phoneNumber}
+                    phoneNumber={user?.phone}
                     lessonId={item.id || ""}
                     doneList={item.done || []}
                   />

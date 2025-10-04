@@ -45,8 +45,6 @@ const io = new Server(httpServer, {
 });
 
 io.on("connection", (socket) => {
-  // console.log("Client connected:", socket.id);
-
   socket.on("send_message", (data) => {
     console.log("Received:", data);
     io.emit("receive_message", data);

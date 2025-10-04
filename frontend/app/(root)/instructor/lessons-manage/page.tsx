@@ -7,6 +7,8 @@ import { getAllLessons } from "@/lib/queries";
 
 const LessonsManage = async () => {
   const lessons = await getAllLessons();
+
+  console.log(lessons);
   return (
     <div className="flex flex-col h-full">
       <div className="border mx-24 my-5 rounded-lg p-5 h-11/12 ">
@@ -50,18 +52,10 @@ const LessonsManage = async () => {
             <div className="flex flex-col justify-center items-center h-full">
               No lesson, please assign one.
             </div>
-            // <div className="flex flex-col justify-center items-center h-full">
-            //   Please wait, your lesson is loading
-            //   <Image
-            //     src="/icons/loading.svg"
-            //     alt="loading"
-            //     height={50}
-            //     width={50}
-            //   ></Image>
-            // </div>
           )}
         </div>
       </div>
+      {/* <GetAllStudent /> */}
     </div>
   );
 };

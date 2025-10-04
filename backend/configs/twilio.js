@@ -10,7 +10,7 @@ const client = new twilio(accountSid, authToken);
 export const sendSms = async (phoneNumber, otp) => {
   try {
     const message = await client.messages.create({
-      from: process.env.TWILIO_PHONE_NUMBER,
+      from: "+15418027453",
 
       to: phoneNumber,
 
